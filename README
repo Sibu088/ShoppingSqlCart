@@ -1,0 +1,147 @@
+1) Create a UML Diagram with the following tables, to support a shopping system
+
+Products Menu Table
+
+
+
+
+Id (PK)
+name
+price
+1
+Coke
+10
+2
+Chips
+5
+
+
+
+Cart Table
+
+
+ProductId (PK)
+Qty
+1
+2
+2
+1
+
+
+Users Table
+
+
+User_ID (PK)
+Username
+1
+Arnold
+2
+Sheryl
+
+
+
+
+OrderHeader
+
+
+
+
+OrderID (PK)
+User
+Orderdate
+1
+2
+15 apr 15h30
+
+
+
+OrderDetails
+
+
+
+
+OrderHeader (FK)
+ProdID
+Qty
+1
+1
+2
+1
+2
+1
+
+
+
+
+
+
+
+
+
+
+2) Then create the tables from the UML diagram (UML diagram is basically a ERD diagram
+
+3) Add an item to the cart:
+
+Using normal insert statements: Demonstrate how to add an item to the shopping cart by doing an insert statement eg:
+
+Add a Coke (if product does not exist, insert with qty 1)
+Add a Coke (if product exist, update qty by 1)
+Add Chips (if product does not exist, insert with qty 1)
+
+Here is an example of an IF Exists statement:
+
+IF EXISTS (SELECT * FROM X_TABLE  WHERE X_id = 1)
+	THEN
+		UPDATE X_TABLE  SET qty = qty + 1  WHERE X_id = 1;
+	ELSE
+		INSERT INTO X_TABLE (X_id,qty) VALUES (1,1);
+	END IF; 
+
+
+
+4) Remove an item from the cart:
+
+If the quantity is more than one - subtract one from it
+If the quantity is 1, then remove the whole item
+
+
+
+5) Checkout to place the order
+
+A - insert into the order header table (userid (1 or a 2) , dae and time) - 
+B - user the above order ID to insert the cart contents into the order details table and delete the cart contents
+
+Notes:
+
+Now let us assume the User (you can insert the user id yourself) clicked his checkout button (we do not expect you to code any HTML!) ->
+
+After creating all these tables
+
+Now you must demonstrate the shopping experience by writing SQL queries which represents:
+
+Adding multiple products to the cart (Give the insert statements with hard-coded product-id’s)
+Do a select statement after every step to show that the insert worked
+
+—---------------------------------------------
+
+Deleting products from the cart (Do the delete statement with a hard-coded product id)
+Do a select statement after every step to show that the delete worked
+
+—--------------------------------------------
+
+Do the Checking out multiple times, creating multiple orders
+
+When you checkout, you write insert statements that will copy the cart, line by line (hard-coded ID’s are OK)
+
+Now when there are at least 2 orders in the order tables, print the orders with select statements with inner joins
+
+Printing a single order (SELECT STATEMENT)
+Printing all orders for a days shopping (SELECT STATEMENT)
+
+
+Bonus:
+
+Create functions for the Add an item and the remove an item
+
+
